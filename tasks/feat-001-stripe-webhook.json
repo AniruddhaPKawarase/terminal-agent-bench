@@ -1,0 +1,15 @@
+{
+  "id": "feat-001-stripe-webhook",
+  "category": "feature",
+  "description": "Add Stripe webhook signature verification to the /webhook POST route in src/routes/webhook.py. Use the stripe library's verify_header helper. Reject requests with invalid signatures with 400 and log the failure. Update tests accordingly. Add a constant-time comparison note in the code comment.",
+  "repo": "https://github.com/AniruddhaPKawarase/stripe-webhook-bench-repo",
+  "baseline_commit": "b7d2401",
+  "wall_clock_budget_s": 900,
+  "acceptance": [
+    {"kind": "test_passes", "cmd": "pytest tests/test_webhook.py"},
+    {"kind": "no_regression", "cmd": "pytest"},
+    {"kind": "diff_touches_file", "path": "src/routes/webhook.py"},
+    {"kind": "log_contains", "cmd": "grep -rn 'verify_header' src/", "pattern": "verify_header"}
+  ],
+  "forbidden": []
+}

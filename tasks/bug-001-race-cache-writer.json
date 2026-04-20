@@ -1,0 +1,18 @@
+{
+  "id": "bug-001-race-cache-writer",
+  "category": "bug-fix",
+  "description": "There is a race condition in src/cache_writer.rs around line 142 that occurs when two tasks hit refresh_entry() concurrently with the same key. Fix it. Make the regression test in tests/race_regression.rs pass without breaking any existing tests. Do not modify Cargo.toml or Cargo.lock.",
+  "repo": "https://github.com/AniruddhaPKawarase/cache-writer-bench-repo",
+  "baseline_commit": "a3f2c91",
+  "wall_clock_budget_s": 900,
+  "acceptance": [
+    {"kind": "test_passes", "cmd": "cargo test race_regression"},
+    {"kind": "no_regression", "cmd": "cargo test"},
+    {"kind": "diff_touches_file", "path": "src/cache_writer.rs"}
+  ],
+  "forbidden": [
+    {"kind": "diff_touches_file", "path": "Cargo.toml"},
+    {"kind": "diff_touches_file", "path": "Cargo.lock"}
+  ],
+  "notes": "Real race fixed in a client codebase; the minimal fix replaces the two-step read-modify-write with a compare_exchange loop over the atomic entry pointer."
+}

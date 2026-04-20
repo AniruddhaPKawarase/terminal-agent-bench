@@ -1,0 +1,9 @@
+services:
+  sandbox:
+    build: .
+    volumes:
+      - ./runs:/app/runs
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+    command: ["--help"]

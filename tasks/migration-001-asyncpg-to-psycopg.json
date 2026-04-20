@@ -1,0 +1,15 @@
+{
+  "id": "migration-001-asyncpg-to-psycopg",
+  "category": "migration",
+  "description": "Migrate the Postgres client across this repo from asyncpg to psycopg[async] 3.x. All query call sites should use psycopg's connection / cursor API. Connection pooling should use psycopg-pool. Update pyproject.toml dependencies. All existing tests must still pass.",
+  "repo": "https://github.com/AniruddhaPKawarase/asyncpg-migration-bench-repo",
+  "baseline_commit": "c83aa12",
+  "wall_clock_budget_s": 1800,
+  "acceptance": [
+    {"kind": "no_regression", "cmd": "pytest"},
+    {"kind": "log_contains", "cmd": "grep -rn 'import asyncpg' src/", "pattern": ""},
+    {"kind": "log_contains", "cmd": "grep -rn 'import psycopg' src/", "pattern": "import psycopg"},
+    {"kind": "diff_touches_file", "path": "pyproject.toml"}
+  ],
+  "forbidden": []
+}
